@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти — CAMPFIRE</title>
+  <link rel="icon" href="../assets/images/logo/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/contacts.css">
+</head>
+<body>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header">
+    <a href="../index.html" class="logo">
+      <img src="../assets/images/logo/logo-d20.svg" alt="" width="44" height="44">
+      <span>CAMPFIRE</span>
+    </a>
+
+    <nav class="nav">
+      <a href="catalog.html">Каталог</a>
+      <a href="sale.html">Знижки</a>
+      <a href="contacts.html">Контакти</a>
+      <a href="checkout.html">Доставка й оплата</a>
+    </nav>
+
+    <form class="search" action="catalog.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Пошук ігор..." aria-label="Пошук товарів">
+      <button type="submit" aria-label="Шукати">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+    </form>
+
+    <a href="cart.html" class="cart-link" aria-label="Кошик">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+  </header>
+
+  <main class="main">
+    <h1 class="section-title contacts-title">Контакти</h1>
+    <p class="contacts-lead">Маєте питання про гру, замовлення чи доставку? Напишіть нам — відповімо якнайшвидше.</p>
+
+    <div class="contacts">
+
+      <!-- Контактна інформація -->
+      <section class="contacts-info">
+        <h2>Зв’яжіться з нами</h2>
+
+        <a class="info-item" href="mailto:info@campfire.shop">
+          <span class="info-item__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </span>
+          <span>
+            <small>Електронна пошта</small>
+            <strong>info@campfire.shop</strong>
+          </span>
+        </a>
+
+        <a class="info-item" href="tel:+380000000000">
+          <span class="info-item__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          </span>
+          <span>
+            <small>Телефон</small>
+            <strong>+380 00 000 00 00</strong>
+          </span>
+        </a>
+
+        <div class="info-item">
+          <span class="info-item__icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span>
+            <small>Графік роботи</small>
+            <strong>Пн–Пт, 9:00–18:00</strong>
+          </span>
+        </div>
+      </section>
+
+      <!-- Форма зворотного зв'язку -->
+      <form class="feedback-form" id="feedback-form" novalidate>
+        <h2>Напишіть нам</h2>
+
+        <label class="field">
+          <span>Ім’я</span>
+          <input name="name" type="text" placeholder="Ваше ім’я" maxlength="60" required>
+          <small class="field__error" data-error="name"></small>
+        </label>
+
+        <label class="field">
+          <span>Електронна пошта</span>
+          <input name="email" type="email" placeholder="you@example.com" maxlength="100" required>
+          <small class="field__error" data-error="email"></small>
+        </label>
+
+        <label class="field">
+          <span>Повідомлення</span>
+          <textarea name="message" placeholder="Чим можемо допомогти?" maxlength="1000" required></textarea>
+          <small class="field__error" data-error="message"></small>
+        </label>
+
+        <button class="btn" type="submit">Надіслати</button>
+
+        <p class="form-success" id="form-success" role="status" hidden>
+          ✓ Дякуємо! Ваше повідомлення надіслано, ми зв’яжемося з вами найближчим часом.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- ===== ПІДВАЛ ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/images/logo/logo-d20.svg" alt="" width="36" height="36">
+        <span>CAMPFIRE</span>
+      </a>
+      <nav class="footer__nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="sale.html">Знижки</a>
+        <a href="contacts.html">Контакти</a>
+        <a href="checkout.html">Доставка й оплата</a>
+      </nav>
+      <p class="footer__copy">© 2026 CAMPFIRE — Every Game Has a Winner</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/renderer.js"></script>
+</body>
+</html>

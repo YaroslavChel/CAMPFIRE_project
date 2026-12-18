@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAMPFIRE — магазин настільних ігор</title>
+  <meta name="description" content="CAMPFIRE — інтернет-магазин настільних ігор та гральних карт.">
+  <link rel="icon" href="assets/images/logo/favicon.svg" type="image/svg+xml">
+
+  <!-- Шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Стилі -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+
+
+
+</head>
+<body>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="assets/images/logo/logo-d20.svg" alt="" width="44" height="44">
+      <span>CAMPFIRE</span>
+    </a>
+
+    <nav class="nav">
+      <a href="pages/catalog.html">Каталог</a>
+      <a href="pages/sale.html">Знижки</a>
+      <a href="pages/contacts.html">Контакти</a>
+      <a href="pages/checkout.html">Доставка й оплата</a>
+    </nav>
+
+    <form class="search" action="pages/catalog.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Пошук ігор..." aria-label="Пошук товарів">
+      <button type="submit" aria-label="Шукати">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+    </form>
+
+    <a href="pages/cart.html" class="cart-link" aria-label="Кошик">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+  </header>
+
+  <main class="main">
+
+    <!-- ===== БАНЕР ===== -->
+    <section class="hero reveal">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Магазин настільних ігор</p>
+        <h1 class="hero__title">Every Game<br>Has a <span>Winner</span></h1>
+        <p class="hero__text">Колоди гральних карт, настільні ігри та аксесуари для вечорів у колі друзів.</p>
+        <div class="hero__actions">
+          <a href="pages/catalog.html" class="btn">До каталогу</a>
+          <a href="pages/sale.html" class="btn btn--outline">Знижки</a>
+        </div>
+      </div>
+      <div class="hero__image">
+        <img src="assets/images/banners/cards-banner.jpg" alt="Гральні карти" onerror="this.remove()">
+      </div>
+    </section>
+
+    <!-- ===== РЕКОМЕНДОВАНИЙ ТОВАР ===== -->
+    <section class="featured reveal">
+      <h2 class="section-title">Рекомендуємо</h2>
+
+      <article class="featured__card">
+        <div class="featured__image">
+          <img src="assets/images/products/classic-deck.jpg" alt="Колода гральних карт Classic" onerror="this.remove()">
+        </div>
+
+        <div class="featured__info">
+          <span class="badge">Хіт продажу</span>
+          <h3 class="featured__name">Колода гральних карт Classic</h3>
+
+          <div class="rating">
+            <span class="stars" style="--rating: 4.7" aria-label="Рейтинг 4.7 з 5"></span>
+            <span class="rating__value">4.7</span>
+          </div>
+
+          <p class="featured__desc">
+            Преміальна колода з 54 карт із якісним покриттям, яке не стирається.
+            Ідеальна для покеру, фокусів і вечорів із друзями.
+          </p>
+          <p class="featured__maker">Виробник: <strong>Bicycle</strong></p>
+
+          <div class="featured__bottom">
+            <span class="price">$12.99</span>
+            <button class="btn" type="button"
+                    data-add-to-cart
+                    data-id="1"
+                    data-name="Колода гральних карт Classic"
+                    data-price="12.99"
+                    data-image="assets/images/products/classic-deck.jpg">
+              Додати до кошика
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== ПЕРЕВАГИ ===== -->
+    <section class="advantages reveal">
+      <div class="advantage">
+        <div class="advantage__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        </div>
+        <h3>Оригінальна продукція</h3>
+        <p>Працюємо напряму з виробниками</p>
+      </div>
+
+      <div class="advantage">
+        <div class="advantage__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5h14v11H1z"/><path d="M15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+        </div>
+        <h3>Безкоштовна доставка</h3>
+        <p>При замовленні від $35</p>
+      </div>
+
+      <div class="advantage">
+        <div class="advantage__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>
+        </div>
+        <h3>Повернення 14 днів</h3>
+        <p>Без зайвих питань</p>
+      </div>
+    </section>
+
+    <!-- ===== КЕРУВАННЯ ТОВАРАМИ (дані з бази MongoDB) ===== -->
+    <section class="admin" id="admin">
+      <h2 class="section-title">Керування товарами</h2>
+
+      <form class="admin-form" id="admin-form" novalidate>
+        <h3 class="admin-form__title" id="admin-form-title">Додати товар</h3>
+
+        <div class="admin-form__grid">
+          <label class="admin-field admin-field--wide">
+            <span>Назва *</span>
+            <input name="name" placeholder="Наприклад, Катан">
+          </label>
+
+          <label class="admin-field">
+            <span>Ціна, $ *</span>
+            <input name="price" type="number" step="0.01" min="0" placeholder="12.99">
+          </label>
+
+          <label class="admin-field">
+            <span>Стара ціна, $</span>
+            <input name="oldPrice" type="number" step="0.01" min="0" placeholder="Порожньо, якщо знижки немає">
+          </label>
+
+          <label class="admin-field">
+            <span>Рейтинг (0–5)</span>
+            <input name="rating" type="number" step="0.1" min="0" max="5" placeholder="4.7">
+          </label>
+
+          <label class="admin-field">
+            <span>Виробник</span>
+            <input name="manufacturer" maxlength="50" placeholder="Hasbro">
+          </label>
+
+          <label class="admin-field admin-field--wide">
+            <span>Зображення (шлях до файлу)</span>
+            <input name="image" maxlength="200" placeholder="assets/images/products/catan.jpg">
+          </label>
+
+          <label class="admin-field admin-field--wide">
+            <span>Опис</span>
+            <textarea name="description" maxlength="500" rows="3" placeholder="Коротко про гру"></textarea>
+          </label>
+        </div>
+
+        <!-- Помилки (від перевірки у вікні або від бази) показуються тут, червоним -->
+        <p class="form-error" id="admin-error" role="alert" hidden></p>
+
+        <div class="admin-form__actions">
+          <button class="btn" type="submit" id="admin-submit">Додати товар</button>
+          <button class="btn btn--outline" type="button" id="admin-cancel" hidden>Скасувати</button>
+        </div>
+      </form>
+
+      <div class="admin-toolbar">
+        <input type="search" id="admin-search" placeholder="Пошук у списку..." aria-label="Пошук у списку товарів">
+        <span class="admin-count" id="admin-count"></span>
+      </div>
+
+      <!-- Сюди JS виводить товари з бази -->
+      <div class="admin-list" id="admin-list"></div>
+
+      <h3 class="admin-history__title">Історія дій</h3>
+      <ul class="admin-history" id="admin-history"></ul>
+    </section>
+
+  </main>
+
+  <!-- ===== ПІДВАЛ ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo/logo-d20.svg" alt="" width="36" height="36">
+        <span>CAMPFIRE</span>
+      </a>
+      <nav class="footer__nav">
+        <a href="pages/catalog.html">Каталог</a>
+        <a href="pages/sale.html">Знижки</a>
+        <a href="pages/contacts.html">Контакти</a>
+        <a href="pages/checkout.html">Доставка й оплата</a>
+      </nav>
+      <p class="footer__copy">© 2026 CAMPFIRE — Every Game Has a Winner</p>
+    </div>
+  </footer>
+
+  <!-- Скрипти -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/renderer.js"></script>
+
+</body>
+</html>

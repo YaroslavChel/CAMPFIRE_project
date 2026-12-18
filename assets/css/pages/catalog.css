@@ -1,0 +1,165 @@
+/* ===== Сторінка каталогу ===== */
+
+/* ---------- Заголовок і сортування ---------- */
+.catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 24px 0 28px;
+}
+
+.catalog-head .section-title {
+  margin-bottom: 4px;
+}
+
+.catalog-count {
+  color: var(--color-muted);
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.sort select {
+  padding: 10px 40px 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-white);
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.sort select:hover,
+.sort select:focus {
+  border-color: var(--color-accent);
+}
+
+/* ---------- Сітка: 4 картки в ряд ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* ---------- Картка товару ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  color: var(--color-bg);
+  border: 1px solid var(--color-cream);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: card-in 0.5s ease both;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.card__image {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--color-cream);
+  overflow: hidden;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card__image img {
+  transform: scale(1.07);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  padding: 18px;
+}
+
+.card__name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.card__name a:hover {
+  color: var(--color-accent);
+}
+
+.card__desc {
+  flex: 1;
+  font-size: 0.92rem;
+  color: #555a6b;
+}
+
+.card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.card__price .price {
+  font-size: 1.5rem;
+}
+
+.card__old-price {
+  color: #8a8fa0;
+  text-decoration: line-through;
+}
+
+.card .btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ---------- Порожній результат ---------- */
+.catalog-empty {
+  padding: 60px 0;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--color-muted);
+}
+
+.catalog-empty a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+}

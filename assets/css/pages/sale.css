@@ -1,0 +1,97 @@
+/* ===== Сторінка знижок =====
+   Сітка і картки товарів беруться з catalog.css (він підключений у sale.html) */
+
+/* ---------- Банер ---------- */
+.sale-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 24px 0 28px;
+  padding: 44px 48px;
+  background: var(--color-cream);
+  color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.sale-hero::before {
+  content: "";
+  position: absolute;
+  right: -100px;
+  top: -140px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(255, 111, 7, 0.4), transparent 65%);
+  pointer-events: none;
+}
+
+.sale-hero > * {
+  position: relative;
+}
+
+.sale-hero__eyebrow {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  color: var(--color-bg);
+
+.sale-hero__title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 4px 0 10px;
+}
+
+.sale-hero__text {
+  max-width: 460px;
+  opacity: 0.85;
+}
+
+.sale-hero__badge {
+  padding: 18px 32px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  font-size: 1.8rem;
+  font-weight: 900;
+  transform: rotate(-4deg);
+  box-shadow: var(--shadow-accent);
+}
+
+#sale-count {
+  margin-bottom: 20px;
+}
+
+/* ---------- Знижка на картці ---------- */
+.card__image {
+  position: relative;
+}
+
+.card__discount {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  font-weight: 900;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-accent);
+}
+
+.card__save {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2e9e5b;
+}
+
+@media (max-width: 600px) {
+  .sale-hero {
+    padding: 32px 24px;
+  }
+}

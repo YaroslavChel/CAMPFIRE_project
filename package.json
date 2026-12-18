@@ -1,0 +1,42 @@
+{
+  "name": "my-site-app",
+  "version": "1.0.0",
+  "author": "Chelombitko Yaroslav",
+  "description": "CAMPFIRE — десктопний застосунок магазину настільних ігор (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "copyright": "© 2026 Chelombitko Yaroslav",
+    "appId": "com.campfire.shop",
+    "productName": "CAMPFIRE",
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "db.js",
+      "index.html",
+      "pages/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/images/logo/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.10.1"
+  }
+}

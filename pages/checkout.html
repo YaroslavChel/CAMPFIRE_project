@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доставка й оплата — CAMPFIRE</title>
+  <link rel="icon" href="../assets/images/logo/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header">
+    <a href="../index.html" class="logo">
+      <img src="../assets/images/logo/logo-d20.svg" alt="" width="44" height="44">
+      <span>CAMPFIRE</span>
+    </a>
+
+    <nav class="nav">
+      <a href="catalog.html">Каталог</a>
+      <a href="sale.html">Знижки</a>
+      <a href="contacts.html">Контакти</a>
+      <a href="checkout.html">Доставка й оплата</a>
+    </nav>
+
+    <form class="search" action="catalog.html" method="get" role="search">
+      <input type="search" name="q" placeholder="Пошук ігор..." aria-label="Пошук товарів">
+      <button type="submit" aria-label="Шукати">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+    </form>
+
+    <a href="cart.html" class="cart-link" aria-label="Кошик">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 7H6"/></svg>
+      <span class="cart-count" data-cart-count>0</span>
+    </a>
+  </header>
+
+  <main class="main">
+    <h1 class="section-title checkout-title">Доставка й оплата</h1>
+
+    <p class="demo-notice">
+      ⚠️ Демонстраційний сайт: реальна оплата не виконується, справжні дані картки вводити не потрібно.
+      Для тесту: Visa <strong>4242 4242 4242 4242</strong>, термін <strong>12/30</strong>, CVV <strong>123</strong>.
+    </p>
+
+    <!-- Оформлення замовлення -->
+    <form class="checkout" id="checkout-form" novalidate>
+
+      <div class="checkout__main">
+
+        <!-- Дані для доставки -->
+        <section class="panel">
+          <h2>Дані для доставки</h2>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Ім’я та прізвище</span>
+              <input name="fullname" type="text" placeholder="Іван Петренко" autocomplete="name" maxlength="80">
+              <small class="field__error" data-error="fullname"></small>
+            </label>
+
+            <label class="field">
+              <span>Телефон</span>
+              <input name="phone" type="tel" placeholder="+380 00 000 00 00" autocomplete="tel" maxlength="20">
+              <small class="field__error" data-error="phone"></small>
+            </label>
+
+            <label class="field">
+              <span>Електронна пошта</span>
+              <input name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="100">
+              <small class="field__error" data-error="email"></small>
+            </label>
+
+            <label class="field">
+              <span>Місто</span>
+              <input name="city" type="text" placeholder="Київ" autocomplete="address-level2" maxlength="60">
+              <small class="field__error" data-error="city"></small>
+            </label>
+
+            <label class="field field--wide">
+              <span>Адреса або відділення пошти</span>
+              <input name="address" type="text" placeholder="Вулиця, будинок, квартира / № відділення" autocomplete="street-address" maxlength="150">
+              <small class="field__error" data-error="address"></small>
+            </label>
+          </div>
+        </section>
+
+        <!-- Спосіб оплати -->
+        <section class="panel">
+          <h2>Спосіб оплати</h2>
+
+          <div class="pay-options">
+            <label class="pay">
+              <input type="radio" name="payment" value="Mastercard" checked>
+              <span class="pay__box">
+                <span class="pay__logo pay__logo--mc"><i></i><i></i></span>
+                Mastercard
+              </span>
+            </label>
+
+            <label class="pay">
+              <input type="radio" name="payment" value="Visa">
+              <span class="pay__box">
+                <span class="pay__logo pay__logo--visa">VISA</span>
+                Visa
+              </span>
+            </label>
+
+            <label class="pay">
+              <input type="radio" name="payment" value="Apple Pay">
+              <span class="pay__box">
+                <span class="pay__logo pay__logo--text"></span>
+                Apple Pay
+              </span>
+            </label>
+
+            <label class="pay">
+              <input type="radio" name="payment" value="Google Pay">
+              <span class="pay__box">
+                <span class="pay__logo pay__logo--g">G</span>
+                Google Pay
+              </span>
+            </label>
+          </div>
+
+          <!-- Дані картки: показуються лише для Visa та Mastercard -->
+          <div class="card-fields" id="card-fields">
+            <label class="field field--wide">
+              <span>Ім’я на картці</span>
+              <input name="cardname" type="text" placeholder="IVAN PETRENKO" autocomplete="cc-name" maxlength="40">
+              <small class="field__error" data-error="cardname"></small>
+            </label>
+
+            <label class="field field--wide">
+              <span>Номер картки</span>
+              <input name="cardnumber" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="cc-number" maxlength="19">
+              <small class="field__error" data-error="cardnumber"></small>
+            </label>
+
+            <label class="field">
+              <span>Термін дії</span>
+              <input name="cardexp" type="text" inputmode="numeric" placeholder="ММ/РР" autocomplete="cc-exp" maxlength="5">
+              <small class="field__error" data-error="cardexp"></small>
+            </label>
+
+            <label class="field">
+              <span>CVV</span>
+              <input name="cardcvv" type="password" inputmode="numeric" placeholder="•••" autocomplete="cc-csc" maxlength="3">
+              <small class="field__error" data-error="cardcvv"></small>
+            </label>
+
+            <p class="card-fields__note">🔒 Дані картки не зберігаються на сайті.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Підсумок замовлення -->
+      <aside class="panel summary">
+        <h2>Ваше замовлення</h2>
+
+        <ul class="order-list" id="order-list"></ul>
+
+        <!-- Промокод -->
+        <div class="promo">
+          <div class="promo__row">
+            <input id="promo-input" type="text" placeholder="Купон / промокод" autocomplete="off" maxlength="30">
+            <button type="button" class="btn btn--outline" id="promo-apply">Застосувати</button>
+          </div>
+          <p class="promo__msg" id="promo-msg" role="status"></p>
+        </div>
+
+        <div class="summary-row"><span>Сума</span><strong id="sum-subtotal">$0.00</strong></div>
+        <div class="summary-row" id="sum-discount-row" hidden><span>Знижка за промокодом</span><strong id="sum-discount">−$0.00</strong></div>
+        <div class="summary-row"><span>Доставка</span><strong id="sum-shipping">—</strong></div>
+        <div class="summary-row summary-total"><span>До сплати</span><strong id="order-total">$0.00</strong></div>
+
+        <button class="btn" type="submit" id="pay-btn">Оплатити</button>
+        <p class="order-error" id="order-error" role="alert" hidden>
+          Не вдалося оформити замовлення. Перевірте інтернет і спробуйте ще раз.
+        </p>
+        <p class="summary-note">Безкоштовна доставка від $35 · повернення протягом 14 днів</p>
+      </aside>
+    </form>
+
+    <!-- Порожній кошик -->
+    <section class="notice" id="checkout-empty" hidden>
+      <div class="notice__icon">🛒</div>
+      <h2>Нічого оформлювати</h2>
+      <p>У кошику немає товарів. Додайте щось із каталогу.</p>
+      <a href="catalog.html" class="btn">До каталогу</a>
+    </section>
+
+    <!-- Замовлення оформлено -->
+    <section class="notice" id="checkout-done" hidden>
+      <div class="notice__icon">🔥</div>
+      <h2>Дякуємо за замовлення!</h2>
+      <p>Номер вашого замовлення: <strong id="order-number"></strong></p>
+      <p>Ми надішлемо підтвердження на вказану пошту.</p>
+      <a href="catalog.html" class="btn">Продовжити покупки</a>
+    </section>
+  </main>
+
+  <!-- ===== ПІДВАЛ ===== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="../index.html" class="logo">
+        <img src="../assets/images/logo/logo-d20.svg" alt="" width="36" height="36">
+        <span>CAMPFIRE</span>
+      </a>
+      <nav class="footer__nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="sale.html">Знижки</a>
+        <a href="contacts.html">Контакти</a>
+        <a href="checkout.html">Доставка й оплата</a>
+      </nav>
+      <p class="footer__copy">© 2026 CAMPFIRE — Every Game Has a Winner</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/renderer.js"></script>
+</body>
+</html>

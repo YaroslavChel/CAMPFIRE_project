@@ -1,0 +1,256 @@
+/* ===== Сторінка товару ===== */
+
+.breadcrumbs {
+  margin: 24px 0 20px;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-accent);
+}
+
+.breadcrumbs span {
+  color: var(--color-white);
+}
+
+/* ---------- Макет: фото 3/5 зліва, інформація 2/5 справа ---------- */
+.product {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.product__image {
+  aspect-ratio: 1 / 1;
+  background: var(--color-cream);
+  border: 1px solid var(--color-cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.product__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product__info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.product__name {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.product__price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.product__price .price {
+  font-size: 2.2rem;
+}
+
+.product__old-price {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  font-size: 1.2rem;
+}
+
+.product__discount {
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.product__desc {
+  color: var(--color-muted);
+}
+
+.product__maker {
+  color: var(--color-muted);
+}
+
+.product__maker strong {
+  color: var(--color-white);
+}
+
+/* ---------- Кількість і кнопка ---------- */
+.product__buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.qty button {
+  width: 42px;
+  height: 46px;
+  border: none;
+  background: transparent;
+  color: var(--color-white);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.qty button:hover {
+  background: rgba(255, 111, 7, 0.15);
+  color: var(--color-accent);
+}
+
+.qty output {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.product__buy .btn {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* ---------- Відгуки ---------- */
+.reviews {
+  margin-top: 48px;
+}
+
+.reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.reviews__head .section-title {
+  margin-bottom: 0;
+}
+
+.reviews__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.review {
+  padding: 20px 24px;
+  background: var(--color-white);
+  color: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.review__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.review__author {
+  font-weight: 800;
+}
+
+.review__date {
+  font-size: 0.85rem;
+  color: #8a8fa0;
+}
+
+.review p {
+  margin-top: 6px;
+  color: #555a6b;
+}
+
+.reviews__empty {
+  color: var(--color-muted);
+}
+
+/* Форма відгуку */
+.review-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.review-form h3 {
+  font-weight: 800;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-white);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.review-form input:focus,
+.review-form select:focus,
+.review-form textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.review-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.review-form .btn {
+  justify-self: start;
+}
+
+.product-missing {
+  padding: 60px 0;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--color-muted);
+}
+
+.product-missing a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 900px) {
+  .product {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews__list {
+    grid-template-columns: 1fr;
+  }
+}
